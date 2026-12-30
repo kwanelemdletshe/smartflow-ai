@@ -13,6 +13,13 @@ It helps users organise meeting notes, study plans, project discussions, and voi
 **Status:** Functional MVP
 
 ---
+```mermaid
+flowchart LR
+    A["Documents<br/>PDF | DOCX | TXT<br/>Local data folder"] --> B["1. Parse<br/>Azure AI Document Intelligence<br/>Layout-aware Markdown and page spans"]
+    B --> C["2. Chunk and index<br/>Structure-aware, page-aware chunks<br/>text-embedding-3-large to Azure AI Search"]
+    C --> D["3. Retrieve context<br/>BM25 keyword and vector search<br/>Azure AI Search semantic reranking"]
+    D --> E["4. Generate answer<br/>Azure AI chat completion<br/>Grounded response with source citations"]
+```
 
 ## 1. Project Overview
 
