@@ -13,12 +13,24 @@ It helps users organise meeting notes, study plans, project discussions, and voi
 **Status:** Functional MVP
 
 ---
+## System Workflow
+
 ```mermaid
 flowchart LR
-    A["Documents<br/>PDF | DOCX | TXT<br/>Local data folder"] --> B["1. Parse<br/>Azure AI Document Intelligence<br/>Layout-aware Markdown and page spans"]
-    B --> C["2. Chunk and index<br/>Structure-aware, page-aware chunks<br/>text-embedding-3-large to Azure AI Search"]
-    C --> D["3. Retrieve context<br/>BM25 keyword and vector search<br/>Azure AI Search semantic reranking"]
-    D --> E["4. Generate answer<br/>Azure AI chat completion<br/>Grounded response with source citations"]
+    A["1. User Input<br/>Meeting Notes | Study Notes<br/>Audio Recordings"] --> B["2. Audio Processing<br/>Gemini Transcription<br/>Editable Transcript"]
+
+    A --> C["3. Notes Analysis<br/>React → FastAPI<br/>Pydantic Validation"]
+    B --> C
+
+    C --> D["4. AI Processing<br/>Google Gemini<br/>Summary and Task Extraction"]
+
+    D --> E["5. Structured Output<br/>Task Title | Owner<br/>Due Date | Priority"]
+
+    E --> F["6. Human Review<br/>Edit Tasks<br/>Correct or Remove Items"]
+
+    F --> G["7. Data Persistence<br/>FastAPI + SQLAlchemy<br/>SQLite Database"]
+
+    G --> H["8. Task Dashboard<br/>View | Filter | Prioritise<br/>Complete | Delete"]
 ```
 
 ## 1. Project Overview
